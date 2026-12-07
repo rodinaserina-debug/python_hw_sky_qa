@@ -11,12 +11,12 @@ class CalculatorPage:
     def __init__(self, driver):
         self.driver = driver
         self.wait = WebDriverWait(self.driver, 60)
-        self.buttons = {
+        self.buttons = [
             "//span[text()='7']",
             "//span[text()='+']",
             "//span[text()='8']",
             "//span[text()='=']",
-        }
+        ]
 
     def delay_input_field(self):
         field_input = self.wait.until(EC.presence_of_element_located(

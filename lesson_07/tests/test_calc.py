@@ -17,6 +17,5 @@ def test_calc(driver):
     page = CalculatorPage(driver)
     page.delay_input_field()
     page.calc_button_click()
-    page.get_output_result()
 
     assert page.get_output_result() == "15"

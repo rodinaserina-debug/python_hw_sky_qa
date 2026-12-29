@@ -1,6 +1,12 @@
 import faker
 import random
 from student_table import StudentTable
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+DB = os.getenv("DB")
 
 fake = faker.Faker()
 user_id = fake.random_int(min=500, max=20000, step=50)
@@ -14,7 +20,7 @@ LEVEL = [
 EDUCATION_FORM = ["personal", "group"]
 SUBJECT_ID = list(range(1, 16))
 
-db = StudentTable("postgresql://postgres:2529016@localhost:5432/QA")
+db = StudentTable(DB)
 
 
 def test_add_student():
@@ -56,6 +62,7 @@ def test_update():
 
     assert row_after[0]["user_id"] == rows[0]["user_id"]
     assert row_after[0]["education_form"] == new_education_form
+
 
 def test_delete():
     level = random.choice(LEVEL)

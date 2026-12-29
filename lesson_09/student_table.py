@@ -1,4 +1,3 @@
-import random
 from sqlalchemy import create_engine, text
 
 
